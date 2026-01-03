@@ -1,0 +1,190 @@
+import React from 'react';
+import { FileText, Users, AlertTriangle, CheckCircle, RefreshCw, RotateCcw, Info } from 'lucide-react';
+
+const RasrGuide = () => {
+  const steps = [
+    {
+      id: 1,
+      title: "Choosing Your Form",
+      icon: <FileText className="w-5 h-5" />,
+      content: "Not sure which form to use? In the system, click a form to see a pop-up description. If it matches your needs, simply hit the Create button."
+    },
+    {
+      id: 2,
+      title: "The \"3-Character\" Rule",
+      icon: <Users className="w-5 h-5" />,
+      content: "When entering names in the People field, type the first three characters of their last name.",
+      alert: "CRITICAL STEP: You must click the name in the dropdown list to ensure data is saved."
+    },
+    {
+      id: 3,
+      title: "Required Documents",
+      icon: <AlertTriangle className="w-5 h-5" />,
+      content: "The system will automatically alert you if a required attachment is missing. If your form submits without an alert, you are good to go!"
+    },
+    {
+      id: 4,
+      title: "Submission Check",
+      icon: <CheckCircle className="w-5 h-5" />,
+      content: "Upon success, you will receive an automated email confirmation. Always keep this for your records."
+    }
+  ];
+
+  // Helper component to render a step card
+  const StepCard = ({ step }) => (
+    <div className="relative flex flex-col p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-lg transition-all duration-300 group h-full">
+      <div className="flex items-center gap-4 mb-4">
+        <div className="flex-shrink-0 w-12 h-12 bg-[#13294B] text-[#7BAFD4] rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
+          {step.icon}
+        </div>
+        <div className="flex items-baseline gap-2">
+          <span className="text-[#7BAFD4] font-black text-lg italic leading-none">0{step.id}</span>
+          <h4 className="text-lg font-bold text-[#13294B] uppercase tracking-tight leading-none">
+            {step.title}
+          </h4>
+        </div>
+      </div>
+      
+      <div className="flex-grow">
+        <p className="text-slate-600 text-base leading-relaxed">
+          {step.content}
+        </p>
+
+        {step.alert && (
+          <div className="mt-4 bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg shadow-sm">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+              <p className="text-sm text-amber-900 font-bold leading-tight">
+                {step.alert}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 p-4 md:p-8">
+      <div className="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden border border-slate-200">
+        
+        {/* Header Section */}
+        <div className="bg-[#13294B] text-white p-10 relative overflow-hidden text-center">
+          <div className="relative z-10">
+            <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-2">
+              RASR SYSTEM
+            </h1>
+            <h2 className="text-xl md:text-2xl font-bold text-[#7BAFD4] mb-6 tracking-widest uppercase">
+              Quick-Start Guide
+            </h2>
+            <div className="w-24 h-1 bg-[#7BAFD4] mx-auto mb-6"></div>
+            <p className="text-blue-100 max-w-2xl mx-auto text-lg italic opacity-90 leading-relaxed">
+              "Streamlining the Rapid Admin Service Request (RASR) workflow for faculty and staff."
+            </p>
+          </div>
+          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#7BAFD4] opacity-10 blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 -ml-10 -mb-10 w-40 h-40 rounded-full bg-white opacity-5 blur-2xl"></div>
+        </div>
+
+        <div className="p-6 md:p-12 space-y-12">
+          
+          {/* Workflow Section */}
+          <section>
+            <div className="flex items-center justify-center space-x-4 mb-10">
+              <div className="h-px bg-slate-200 flex-grow"></div>
+              <h3 className="text-2xl font-black text-[#13294B] uppercase tracking-wider">The Workflow</h3>
+              <div className="h-px bg-slate-200 flex-grow"></div>
+            </div>
+            
+            {/* We use a single grid container to ensure horizontal alignment across rows.
+              Tailwind 'order' classes ensure mobile is 1-2-3-4 while desktop is:
+              Row 1: 01 | 03
+              Row 2: 02 | 04
+            */}
+            <div className="grid md:grid-cols-2 gap-8 items-stretch">
+              <div className="order-1 h-full">
+                <StepCard step={steps[0]} />
+              </div>
+              <div className="order-3 md:order-2 h-full">
+                <StepCard step={steps[2]} />
+              </div>
+              <div className="order-2 md:order-3 h-full">
+                <StepCard step={steps[1]} />
+              </div>
+              <div className="order-4 h-full">
+                <StepCard step={steps[3]} />
+              </div>
+            </div>
+          </section>
+
+          {/* Tracking Section */}
+          <section className="bg-slate-50 rounded-3xl p-8 border border-slate-200">
+            <div className="text-center mb-8">
+              <h3 className="text-2xl font-black text-[#13294B] uppercase tracking-wider mb-2">Tracking Your Progress</h3>
+              <p className="text-slate-500">Monitor your submissions in real-time</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                <div className="bg-slate-100 p-3 rounded-full text-slate-400">
+                  <RefreshCw className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#13294B] text-lg">Submitted List</h4>
+                  <p className="text-slate-500 font-medium">Currently Processing</p>
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                <div className="bg-[#7BAFD4]/20 p-3 rounded-full text-[#7BAFD4]">
+                  <CheckCircle className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#13294B] text-lg">Completed List</h4>
+                  <p className="text-[#7BAFD4] font-bold">Processed & Finalized</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Troubleshooting Section */}
+          <section>
+            <div className="flex items-center justify-center space-x-4 mb-8">
+              <div className="h-px bg-slate-200 flex-grow"></div>
+              <h3 className="text-2xl font-black text-[#13294B] uppercase tracking-wider">Troubleshooting</h3>
+              <div className="h-px bg-slate-200 flex-grow"></div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                <div className="flex gap-4">
+                  <Info className="w-6 h-6 text-[#13294B] flex-shrink-0" />
+                  <div>
+                    <h4 className="font-bold text-[#13294B] mb-2 leading-tight">Form Counts Not Updating?</h4>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      The dashboard can take a few minutes to sync. Refresh your browser before contacting support.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-red-50/50 p-6 rounded-2xl border border-red-100">
+                <div className="flex gap-4">
+                  <RotateCcw className="w-6 h-6 text-red-500 flex-shrink-0" />
+                  <div>
+                    <h4 className="font-bold text-red-800 mb-2 leading-tight">Returned Forms?</h4>
+                    <p className="text-red-700 text-sm leading-relaxed">
+                      Review comments, address issues, and resubmit using the same form entry.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RasrGuide;
